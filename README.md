@@ -1,6 +1,6 @@
 # 🌌 Sidus Sovereignty
 
-A performance-focused, real-time tactical space grand strategy game built in **Godot 4** utilizing **Python/GDScript** and **Blender** modular asset pipelines. 
+A performance-focused, real-time tactical space grand strategy game built in **Godot 4** utilizing **GDScript** and **Blender** modular asset pipelines. 
 
 ## 🚀 Core Engine Pillars & Design Constraints
 
@@ -30,7 +30,7 @@ Hardpoints are created in Blender using Plain Axes Empties (imported into Godot 
 The numeric sizing acts as a modular grid nesting system:
 * 1 — Single Slot (1x1): Light components, point defense systems, basic sensors.
 * 2 — Double Slot (2x1): Medium destroyer weaponry, twin-mount modules.
-* 4 — Quad Square Slot (2x2): Capital artillery nodes. *Modular Nesting Rule:* A Size 4 slot can alternatively host one size 4 module, two Size 2 modules, or four independent Size 1 modules.
+* 4 — Quad Square Slot (2x2): Capital artillery nodes. *Modular Nesting Rule:* A Size 4 slot can alternatively host one size 4 module, two Size 2 modules, or four independent Size 1 modules. hardpoint nesting is calculated procedurally at runtime via local coordinate mathematical tracking arrays using a standardized base alignment grid unit $U$.
 
 ---
 
