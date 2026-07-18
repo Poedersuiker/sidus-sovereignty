@@ -38,8 +38,8 @@ Any modular ship entity scene file follows this exact hierarchy:
 ### 2. The Articulated Weapon Scene
 To track targets across independent 3D planes without distorting geometry, tracking turrets must follow this exact parent-child layout:
 * Weapon_Root (Node3D)
-  * Turret_Base (MeshInstance3D) -> Responsible for Yaw (Horizontal rotation around local Z or Y axis).
-    * Turret_Barrels (MeshInstance3D) -> Responsible for Pitch (Vertical hinge elevation around local X axis).
+  * Turret_Base (MeshInstance3D) -> Responsible for Yaw (Horizontal tracking rotating strictly around the hardpoint's local Y-axis).
+    * Turret_Barrels (MeshInstance3D) -> Responsible for Pitch (Vertical hinge elevation rotating strictly around the local X-axis relative to the base).
       * Muzzle_01 (Marker3D) -> Plain Axes Empty establishing the projectile spawn vector.
 
 ---
@@ -52,5 +52,5 @@ All movement scripts, animation interpolation vectors, projectile velocities, an
 ### 2. Script & Math Stripping (LOD Gatekeeper)
 To optimize CPU calculation overhead across massive battles:
 * Individual ships evaluate camera distance via an optimized Timer looping 5 times a second.
-* If a ship is beyond the defined threshold (e.g., 200 units), its attached weapon nodes run set_physics_process(false).
+* If a ship is beyond the defined threshold (e.g., 200 units), its attached weapon nodes run set_physics_process(false). This is only used to strip visual transform adjustments (looking_at() math). Combat simulation routines (reload timers, background damage parsing, projectile tracking) remain completely active to ensure global combat simulation consistency.
 * This completely turns off the looking_at() vector calculations and resets the turret base and barrels to zero, turning the turret into a static mesh until the camera approaches.
